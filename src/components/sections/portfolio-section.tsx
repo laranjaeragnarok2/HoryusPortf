@@ -12,6 +12,8 @@ import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 // This is now a type definition, the actual data is in page.tsx
+export type ProjectCategory = "Sites & Comercial" | "Sistemas & Produtos" | "IA & Automação";
+
 export type Project = {
     title: string;
     description: string;
@@ -22,6 +24,8 @@ export type Project = {
     specialLinkText?: string;
     tags: string[];
     className: string;
+    category: ProjectCategory;
+    featured?: boolean;
 };
 
 type AudiovisualProject = {
@@ -114,46 +118,61 @@ const SectionTitle = ({ icon: Icon, title, description }: { icon: React.ElementT
     </div>
 );
 
-const ProjectGrid = ({ projects }: { projects: Project[] }) => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-        {projects.map((item, index) => (
-            <Card key={index} className="bg-card group overflow-hidden flex flex-col h-full border-2 border-transparent hover:border-primary/80 transition-all duration-300">
-                <div className="relative overflow-hidden aspect-[16/9] w-full shrink-0">
-                    <Image
-                        src={item.image}
-                        alt={item.title}
-                        fill
-                        data-ai-hint={item.hint}
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/20" />
+const CATEGORY_ORDER: ProjectCategory[] = ["Sites & Comercial", "Sistemas & Produtos", "IA & Automação"];
+
+const ProjectCard = ({ item, featured = false }: { item: Project; featured?: boolean }) => (
+    <Card className={cn(
+        "bg-card group overflow-hidden flex flex-col h-full border border-border/60 hover:border-primary/60 transition-all duration-300 shadow-sm hover:shadow-lg",
+        featured && "md:flex-row"
+    )}>
+        <div className={cn("relative overflow-hidden w-full shrink-0", featured ? "md:w-[55%] aspect-[16/10] md:aspect-auto md:min-h-[360px]" : "aspect-[16/9]")}>
+            <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                data-ai-hint={item.hint}
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+            <div className="absolute top-4 left-4 flex gap-2">
+                <Badge className="bg-background/90 text-foreground hover:bg-background/90">{item.category}</Badge>
+                {featured && <Badge variant="secondary" className="bg-primary text-primary-foreground hover:bg-primary/90">Destaque</Badge>}
+            </div>
+        </div>
+        <div className={cn("p-6 flex flex-col flex-grow justify-between", featured && "md:w-[45%] md:p-8")}>
+            <div className="space-y-3 mb-5">
+                <CardTitle className={cn("font-bold leading-tight", featured ? "text-2xl md:text-3xl" : "text-xl line-clamp-2")}>{item.title}</CardTitle>
+                <CardDescription className={cn("text-muted-foreground leading-relaxed", featured ? "text-base line-clamp-5" : "text-sm line-clamp-3")}>
+                    {item.description}
+                </CardDescription>
+            </div>
+            <CardFooter className="p-0 pt-4 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mt-auto border-t border-border/50">
+                <div className="flex flex-wrap gap-1.5 items-center">
+                    {item.tags.slice(0, featured ? 6 : 4).map(tag => <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0.5">{tag}</Badge>)}
+                    {item.specialLink && item.specialLinkText && (
+                        <Link href={item.specialLink} target="_blank" rel="noopener noreferrer" className="relative overflow-hidden text-xs bg-primary/20 text-primary-foreground/80 px-2 py-1 rounded transition-all duration-300 reflection hover:reflection hover:bg-primary/80 hover:text-primary-foreground hover:-translate-y-px cursor-pointer">
+                            {item.specialLinkText}
+                        </Link>
+                    )}
                 </div>
-                <div className="p-6 flex flex-col flex-grow justify-between">
-                    <div className="space-y-2 mb-4">
-                        <CardTitle className="text-xl font-bold line-clamp-1">{item.title}</CardTitle>
-                        <CardDescription className="text-muted-foreground text-sm line-clamp-3 leading-relaxed">
-                            {item.description}
-                        </CardDescription>
-                    </div>
-                    <CardFooter className="p-0 pt-4 flex justify-between items-center mt-auto border-t border-border/50">
-                        <div className="flex flex-wrap gap-1.5 items-center max-w-[70%]">
-                            {item.tags.map(tag => <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0.5">{tag}</Badge>)}
-                            {item.specialLink && item.specialLinkText && (
-                                <Link href={item.specialLink} target="_blank" rel="noopener noreferrer" className="relative overflow-hidden text-xs bg-primary/20 text-primary-foreground/80 px-2 py-1 rounded transition-all duration-300 reflection hover:reflection hover:bg-primary/80 hover:text-primary-foreground hover:-translate-y-px cursor-pointer">
-                                    {item.specialLinkText}
-                                </Link>
-                            )}
-                        </div>
-                        {item.link && (
-                            <Button asChild variant="ghost" size="sm" className="shrink-0">
-                                <Link href={item.link} target="_blank" rel="noopener noreferrer">
-                                    Ver <ArrowRight className="ml-1 h-4 w-4" />
-                                </Link>
-                            </Button>
-                        )}
-                    </CardFooter>
-                </div>
-            </Card>
+                {item.link ? (
+                    <Button asChild variant={featured ? "default" : "ghost"} size="sm" className="shrink-0 self-start sm:self-auto">
+                        <Link href={item.link} target="_blank" rel="noopener noreferrer">
+                            Ver projeto <ArrowRight className="ml-1 h-4 w-4" />
+                        </Link>
+                    </Button>
+                ) : (
+                    <span className="text-xs text-muted-foreground shrink-0">Case interno</span>
+                )}
+            </CardFooter>
+        </div>
+    </Card>
+);
+
+const ProjectGrid = ({ projects, featured = false }: { projects: Project[]; featured?: boolean }) => (
+    <div className={cn("grid gap-8 items-stretch", featured ? "grid-cols-1" : "grid-cols-1 md:grid-cols-2 xl:grid-cols-3")}>
+        {projects.map((item) => (
+            <ProjectCard key={item.title} item={item} featured={featured} />
         ))}
     </div>
 );
@@ -264,14 +283,11 @@ interface PortfolioSectionProps {
     techProjects: Project[];
 }
 
-const INITIAL_VISIBLE_PROJECTS = 3;
-const DESKTOP_BREAKPOINT = 1024;
+const INITIAL_VISIBLE_PROJECTS = 6;
 
 export default function PortfolioSection({ techProjects }: PortfolioSectionProps) {
+    const [activeCategory, setActiveCategory] = useState<"Todos" | ProjectCategory>("Todos");
     const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_PROJECTS);
-    const [isExpanded, setIsExpanded] = useState(false);
-    const [isDesktop, setIsDesktop] = useState(true);
-
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [selectedProject, setSelectedProject] = useState<AudiovisualProject | null>(null);
 
@@ -280,25 +296,16 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
         setLightboxOpen(true);
     };
 
+    const categories = ["Todos", ...CATEGORY_ORDER.filter(c => techProjects.some(p => p.category === c))] as const;
+    const filteredProjects = activeCategory === "Todos" ? techProjects : techProjects.filter(p => p.category === activeCategory);
+    const featuredProjects = filteredProjects.filter(p => p.featured);
+    const regularProjects = filteredProjects.filter(p => !p.featured);
+    const projectsToShow = regularProjects.slice(0, visibleCount);
+    const hasMore = visibleCount < regularProjects.length;
+
     useEffect(() => {
-        const checkScreenSize = () => {
-            const isDesktopQuery = window.matchMedia(`(min-width: ${DESKTOP_BREAKPOINT}px)`);
-            setIsDesktop(isDesktopQuery.matches);
-        };
-
-        checkScreenSize();
-        window.addEventListener('resize', checkScreenSize);
-
-        return () => window.removeEventListener('resize', checkScreenSize);
-    }, []);
-
-    const handleShowMore = () => {
-        setVisibleCount(techProjects.length);
-        setIsExpanded(true);
-    };
-
-    const projectsToShow = isDesktop ? techProjects : techProjects.slice(0, visibleCount);
-    const showMoreButtonIsVisible = !isDesktop && !isExpanded && techProjects.length > INITIAL_VISIBLE_PROJECTS;
+        setVisibleCount(INITIAL_VISIBLE_PROJECTS);
+    }, [activeCategory]);
 
     return (
         <>
@@ -308,22 +315,48 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
                         <SectionTitle
                             icon={Code}
                             title="Projetos em Destaque"
-                            description="Uma seleção de meus trabalhos mais recentes e relevantes em desenvolvimento e tecnologia."
+                            description="Uma seleção de trabalhos em tecnologia, design e produto, com foco em projetos comerciais, sistemas e experiências digitais."
                         />
-                        <ProjectGrid projects={projectsToShow} />
-                        <div className="text-center mt-12">
-                            {showMoreButtonIsVisible ? (
-                                <Button onClick={handleShowMore} size="lg">
-                                    Ver Mais Projetos
+
+                        <div className="flex flex-wrap justify-center gap-2 mb-10">
+                            {categories.map((category) => (
+                                <Button
+                                    key={category}
+                                    variant={activeCategory === category ? "default" : "outline"}
+                                    size="sm"
+                                    onClick={() => setActiveCategory(category)}
+                                    className="rounded-full"
+                                >
+                                    {category}
                                 </Button>
-                            ) : (
-                                <Button asChild size="lg">
-                                    <Link href="https://github.com/laranjaeragnarok2" target="_blank" rel="noopener noreferrer">
-                                        <Github className="mr-2" />
-                                        Ver Todos no GitHub
-                                    </Link>
+                            ))}
+                        </div>
+
+                        {featuredProjects.length > 0 && (
+                            <div className="mb-12 space-y-6">
+                                <div className="flex items-center gap-3">
+                                    <div className="h-px flex-1 bg-border" />
+                                    <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Destaques comerciais</span>
+                                    <div className="h-px flex-1 bg-border" />
+                                </div>
+                                <ProjectGrid projects={featuredProjects} featured />
+                            </div>
+                        )}
+
+                        <ProjectGrid projects={projectsToShow} />
+
+                        <div className="text-center mt-12 flex flex-col sm:flex-row gap-3 justify-center">
+                            {hasMore && (
+                                <Button onClick={() => setVisibleCount((c) => c + 6)} size="lg" variant="outline">
+                                    Ver mais projetos
                                 </Button>
                             )}
+                            <Button asChild size="lg">
+                                <Link href="https://github.com/laranjaeragnarok2" target="_blank" rel="noopener noreferrer">
+                                    <Github className="mr-2" />
+                                    Ver Todos no GitHub
+                                </Link>
+                            </Button>
                         </div>
                     </div>
                 </div>

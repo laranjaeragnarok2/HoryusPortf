@@ -11,7 +11,8 @@ const techProjects: Project[] = [
         hint: "42riders cycling expedition travel diary",
         link: "",
         tags: ["PHP", "Leaflet", "Microblog", "Painel Admin", "Offline-first"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos"
     },
     {
         title: "Camping Cactus — Landing Page",
@@ -20,7 +21,9 @@ const techProjects: Project[] = [
         hint: "camping cactus itacare landing page",
         link: "https://camping-cactus.vercel.app",
         tags: ["HTML5", "CSS3", "Landing Page", "Vercel", "SEO"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial",
+        featured: true
     },
     {
         title: "CRM Itacaré — Prospecção Inteligente",
@@ -29,7 +32,9 @@ const techProjects: Project[] = [
         hint: "crm itacare sales prospecting dashboard",
         link: "https://42bikes.github.io/crm/",
         tags: ["CRM", "JavaScript", "Kanban", "BrandKit", "PWA"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos",
+        featured: true
     },
     {
         title: "Fertur — Prévia de Site",
@@ -38,7 +43,8 @@ const techProjects: Project[] = [
         hint: "fertur transport tourism website preview",
         link: "https://fertur-previa.vercel.app",
         tags: ["HTML5", "CSS3", "JavaScript", "Landing Page", "Turismo"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Bahia Turismo — Prévia de Site",
@@ -47,7 +53,9 @@ const techProjects: Project[] = [
         hint: "bahia turismo tours transfers multilingual website",
         link: "https://bahiaturismo-previa.vercel.app",
         tags: ["JavaScript", "i18n", "UX", "WhatsApp", "Turismo"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial",
+        featured: true
     },
     {
         title: "Mascarenhas Rent a Car — Prévia de Site",
@@ -56,7 +64,8 @@ const techProjects: Project[] = [
         hint: "mascarenhas rent a car motorcycles website preview",
         link: "https://mascarenhas-previa.vercel.app",
         tags: ["HTML5", "CSS3", "i18n", "Landing Page", "Local Business"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "PDV Sítio Vei Chico — Ponto de Venda Offline",
@@ -65,7 +74,9 @@ const techProjects: Project[] = [
         hint: "pdv point of sale offline chocolate factory",
         link: "",
         tags: ["PHP", "SQLite", "Offline-first", "PDV", "Mobile"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos",
+        featured: true
     },
     {
         title: "Cacau Parazinho — Vitrine Digital",
@@ -74,7 +85,8 @@ const techProjects: Project[] = [
         hint: "cacau parazinho chocolate origin landing page",
         link: "",
         tags: ["Vite", "HTML", "CSS", "JavaScript", "Branding"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Voyara — Viagens Sob Medida",
@@ -83,7 +95,8 @@ const techProjects: Project[] = [
         hint: "voyara travel agency custom trips landing page",
         link: "",
         tags: ["HTML5", "CSS3", "JavaScript", "UX/UI", "Turismo"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Projeto Corretagem — Landing de Investimentos",
@@ -92,7 +105,9 @@ const techProjects: Project[] = [
         hint: "real estate investment landing page itacare",
         link: "",
         tags: ["HTML5", "CSS3", "JavaScript", "Imobiliário", "Conversão"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial",
+        featured: true
     },
     {
         title: "Ciclismo Santa Helena — Portal & App PWA",
@@ -101,7 +116,8 @@ const techProjects: Project[] = [
         hint: "ciclismo santa helena pwa website template",
         link: "https://github.com/laranjaeragnarok2/ciclismo-stahelena",
         tags: ["PWA", "JavaScript", "Leaflet.js", "Strava API", "Service Worker"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Plataforma Delivery Multi-estabelecimento",
@@ -110,7 +126,8 @@ const techProjects: Project[] = [
         hint: "multi delivery app go react native",
         link: "https://github.com/laranjaeragnarok2/appdelivery",
         tags: ["GoLang", "React Native", "Expo", "Docker", "Split Pix", "MongoDB"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos"
     },
     {
         title: "João Photos — Portfólio & Gestão Editorial",
@@ -119,7 +136,8 @@ const techProjects: Project[] = [
         hint: "joao photos editorial photography portfolio",
         link: "https://github.com/laranjaeragnarok2/joao-photos",
         tags: ["HTML5", "Vanilla JS", "CSS Tokens", "SHA-256 Auth", "UX Mobile"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Jaque Souline — Portfólio & Agência Cultural",
@@ -128,7 +146,8 @@ const techProjects: Project[] = [
         hint: "jaque souline artist portfolio and cultural agent",
         link: "https://jaquesouline.com.br/",
         tags: ["Next.js", "AI Agent", "Supabase", "Automation"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Recanto Ponte de Pedra — Turismo & Lazer",
@@ -137,7 +156,8 @@ const techProjects: Project[] = [
         hint: "recanto ponte de pedra tourism website",
         link: "https://pontedepedra.tur.br/",
         tags: ["Next.js", "Tailwind CSS", "Bento Grid", "SEO"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Mercado Pago Gateway — Integração",
@@ -146,7 +166,8 @@ const techProjects: Project[] = [
         hint: "payment gateway dashboard",
         link: "",
         tags: ["Mercado Pago", "PostgreSQL", "API", "Idempotency"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos"
     },
     {
         title: "JDE Pacheco — Engineering & Tech Portal",
@@ -155,7 +176,8 @@ const techProjects: Project[] = [
         hint: "jde pacheco engineering portal",
         link: "https://github.com/laranjaeragnarok2/jde-sovereign-portal",
         tags: ["Next.js", "B2B", "Industrial Design", "Investor Hub"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Skarner — Assistente de IA Personalizado",
@@ -164,7 +186,8 @@ const techProjects: Project[] = [
         hint: "ai personal assistant",
         link: "https://github.com/laranjaeragnarok2/Skarner",
         tags: ["AI Assistant", "Gemini 2.0", "OpenClaw", "Automação"],
-        className: ""
+        className: "",
+        category: "IA & Automação"
     },
     {
         title: "MSP.Group — Ecossistema de Experiência Orgânica",
@@ -173,7 +196,17 @@ const techProjects: Project[] = [
         hint: "msp group organic stack",
         link: "https://msp.group",
         tags: ["NextAuth", "Firebase", "Automation", "Organic Identity"],
-        className: "md:col-span-1"
+        className: "md:col-span-1",
+        category: "Sistemas & Produtos",
+        featured: true,
+        category: "IA & Automação",
+        category: "Sites & Comercial",
+        category: "Sistemas & Produtos",
+        category: "Sites & Comercial",
+        category: "Sites & Comercial",
+        category: "Sites & Comercial",
+        category: "Sistemas & Produtos",
+        category: "Sites & Comercial"
     },
     {
         title: "Agência Métrica — Landing Page de Alta Conversão",
@@ -182,7 +215,9 @@ const techProjects: Project[] = [
         hint: "agencia metrica conversion lp",
         link: "https://github.com/laranjaeragnarok2/agencia-metrica",
         tags: ["Next.js", "Performance Ops", "CRO", "Local Business"],
-        className: "md:col-span-1"
+        className: "md:col-span-1",
+        category: "Sites & Comercial",
+        featured: true
     },
     {
         title: "Formatto — Hub de Comunicação Industrial",
@@ -191,7 +226,8 @@ const techProjects: Project[] = [
         hint: "formatto industrial visual hub",
         link: "https://github.com/laranjaeragnarok2/formatto-sovereign-hub",
         tags: ["Next.js", "Growth Design", "Industrial UI", "B2B Ops"],
-        className: "md:col-span-1"
+        className: "md:col-span-1",
+        category: "Sites & Comercial"
     },
     {
         title: "Legado da Ponte de Pedra (Site and Short-film)",
@@ -202,7 +238,8 @@ const techProjects: Project[] = [
         specialLink: "https://www.change.org/p/salve-a-ponte-de-pedra-pch-prev%C3%AA-impacto-negativo-em-patrim%C3%B4nio-ambiental-e-arquiol%C3%B3gico?source_location=psf_petitions",
         specialLinkText: "Assine o Abaixo assinado",
         tags: ["Next.js", "TypeScript", "Vercel"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Medusa Store (E-commerce Headless)",
@@ -211,7 +248,8 @@ const techProjects: Project[] = [
         hint: "medusa store",
         link: "https://github.com/laranjaeragnarok2/medusa-store",
         tags: ["Medusa.js", "Next.js", "PostgreSQL"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos"
     },
     {
         title: "JWildfire (Generative Art)",
@@ -220,7 +258,8 @@ const techProjects: Project[] = [
         hint: "generative art",
         link: "https://github.com/laranjaeragnarok2/j-wildfire-8.50",
         tags: ["Java", "Arte Generativa", "Fractais"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos"
     },
     {
         title: "HoryuAI",
@@ -229,7 +268,8 @@ const techProjects: Project[] = [
         hint: "discord bot ai",
         link: "https://github.com/laranjaeragnarok2/HoryuAI",
         tags: ["Python", "Discord.py", "Gemini API"],
-        className: ""
+        className: "",
+        category: "IA & Automação"
     },
     {
         title: "Liquid Glass React",
@@ -238,7 +278,8 @@ const techProjects: Project[] = [
         hint: "liquid glass effect",
         link: "https://vidromorfismo.vercel.app/",
         tags: ["Next.js", "React", "ShadCN UI", "Tailwind CSS"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "KCHU — Mapeamento de Cachoeiras & Ecoturismo",
@@ -247,7 +288,8 @@ const techProjects: Project[] = [
         hint: "kchu waterfall map mobile app",
         link: "https://github.com/laranjaeragnarok2/KCHU",
         tags: ["JavaScript", "React Native", "Geolocation", "Ecoturismo", "Mobile"],
-        className: ""
+        className: "",
+        category: "Sistemas & Produtos"
     },
     {
         title: "PicPack-SellerBot — Automação Comercial & Discord Store",
@@ -256,7 +298,8 @@ const techProjects: Project[] = [
         hint: "picpack seller bot discord e-commerce dashboard",
         link: "https://github.com/laranjaeragnarok2/PicPack-SellerBot",
         tags: ["TypeScript", "Discord API", "Mercado Pago", "Pix", "Automação"],
-        className: ""
+        className: "",
+        category: "IA & Automação"
     },
     {
         title: "O Narrador — Assistente de IA para RPG & Lore Wiki",
@@ -265,7 +308,8 @@ const techProjects: Project[] = [
         hint: "o narrador ai rpg discord bot lore wiki",
         link: "https://github.com/laranjaeragnarok2/onarrador",
         tags: ["JavaScript", "AI / LLM", "Discord Bot", "Wiki Engine", "RPG"],
-        className: ""
+        className: "",
+        category: "IA & Automação"
     },
     {
         title: "Republika Bar — Portal Gastronômico & Cultural",
@@ -274,7 +318,8 @@ const techProjects: Project[] = [
         hint: "republika bar gastrobar website UI",
         link: "https://github.com/laranjaeragnarok2/RPBK",
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "Gastronomia", "Local Business"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
     {
         title: "Rádio CriAtiva — Web Rádio Descentralizada",
@@ -283,7 +328,8 @@ const techProjects: Project[] = [
         hint: "radio criativa web radio streaming player",
         link: "https://github.com/laranjaeragnarok2/Radio-CriAtiva",
         tags: ["Web Audio", "HTML5", "Cultura Urbana", "Streaming", "Open Source"],
-        className: ""
+        className: "",
+        category: "Sites & Comercial"
     },
 ];
 
