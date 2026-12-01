@@ -1,7 +1,51 @@
 "use client";
-import { motion, useReducedMotion, useInView } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { useInView } from "framer-motion";
+import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { cn } from "@/lib/utils";
+
+/**
+ * Os blocos NUNCA nascem escondidos: o HTML servido já sai visível e a animação
+ * de entrada é só uma classe CSS adicionada quando o bloco aparece na tela.
+ * Assim, no mobile, nada fica em branco se o JS demorar/falhar, se a hidratação
+ * não rodar ou se o IntersectionObserver não disparar.
+ */
+function useArmedBelowFold(ref: RefObject<HTMLElement | null>) {
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+    const el = ref.current;
+    if (!el) return;
+    // Só animamos o que começa abaixo da dobra: o que já está na tela permanece.
+    if (el.getBoundingClientRect().top > window.innerHeight) setArmed(true);
+  }, [ref]);
+
+  return armed;
+}
+
+function useRevealed(ref: RefObject<HTMLElement | null>, once = true) {
+  const inView = useInView(ref, { once, margin: "-10% 0px -10% 0px" });
+  const armed = useArmedBelowFold(ref);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    if (armed && inView) setRevealed(true);
+  }, [armed, inView]);
+
+  return revealed;
+}
 
 type Props = {
   children: ReactNode;
@@ -12,59 +56,63 @@ type Props = {
   once?: boolean;
 };
 
+const revealStyle = (y: number, blur: boolean, delay: number) =>
+  ({
+    "--reveal-y": `${y}px`,
+    "--reveal-blur": blur ? "10px" : "0px",
+    "--reveal-delay": `${delay}ms`,
+  }) as CSSProperties;
+
 export function Reveal({ children, className, delay = 0, y = 24, blur = true, once = true }: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once, margin: "-10% 0px -10% 0px" });
-  const reduce = useReducedMotion();
-
-  if (reduce) return <div className={className}>{children}</div>;
+  const revealed = useRevealed(ref, once);
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      className={cn(className)}
-      initial={{ opacity: 0, y, filter: blur ? "blur(10px)" : "blur(0px)" }}
-      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
-      transition={{ duration: 0.72, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] }}
+      className={cn(className, revealed && "reveal-in")}
+      style={revealStyle(y, blur, delay)}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
+
+const StaggerContext = createContext<{ revealed: boolean; delay: number }>({ revealed: false, delay: 0 });
 
 export function Stagger({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px -10% 0px" });
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  const revealed = useRevealed(ref, true);
+
   return (
-    <motion.div
-      ref={ref}
-      className={cn(className)}
-      initial="hidden"
-      animate={inView ? "show" : "hidden"}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: 0.08, delayChildren: delay / 1000 } },
-      }}
-    >
-      {children}
-    </motion.div>
+    <StaggerContext.Provider value={{ revealed, delay }}>
+      <div ref={ref} className={cn(className)}>
+        {Children.map(children, (child, index) =>
+          isValidElement<{ index?: number }>(child) ? cloneElement(child, { index }) : child
+        )}
+      </div>
+    </StaggerContext.Provider>
   );
 }
 
-export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+export function StaggerItem({
+  children,
+  className,
+  index = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  index?: number;
+}) {
+  const { revealed, delay } = useContext(StaggerContext);
+
   return (
-    <motion.div
-      className={cn(className)}
-      variants={{
-        hidden: { opacity: 0, y: 20, filter: "blur(8px)" },
-        show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-      }}
+    <div
+      className={cn(className, revealed && "reveal-in")}
+      style={revealStyle(20, true, delay + index * 80)}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
+
