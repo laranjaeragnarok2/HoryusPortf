@@ -109,3 +109,13 @@
 .hover\:reflection:hover::after {
   animation: reflection 1s ease-in-out;
 }
+
+
+@layer utilities {
+  .ambient-grid {
+    background-image: linear-gradient(to right, hsl(var(--border) / 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.08) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+  }
+}

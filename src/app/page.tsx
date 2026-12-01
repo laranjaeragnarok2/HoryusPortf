@@ -198,15 +198,7 @@ const techProjects: Project[] = [
         tags: ["NextAuth", "Firebase", "Automation", "Organic Identity"],
         className: "md:col-span-1",
         category: "Sistemas & Produtos",
-        featured: true,
-        category: "IA & Automação",
-        category: "Sites & Comercial",
-        category: "Sistemas & Produtos",
-        category: "Sites & Comercial",
-        category: "Sites & Comercial",
-        category: "Sites & Comercial",
-        category: "Sistemas & Produtos",
-        category: "Sites & Comercial"
+        featured: true
     },
     {
         title: "Agência Métrica — Landing Page de Alta Conversão",

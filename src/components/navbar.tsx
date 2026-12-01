@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -22,8 +23,7 @@ export function Navbar() {
         { name: "Sobre", href: "#sobre" },
         { name: "Projetos", href: "#portfolio" },
         { name: "Trajetória", href: "#experiencia" },
-        { name: "Universo Criativo", href: "#criativo" },
-        { name: "Diagnóstico", href: "#diagnostico" },
+        { name: "Criativo", href: "#criativo" },
     ];
 
     const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -38,52 +38,59 @@ export function Navbar() {
     return (
         <header
             className={cn(
-                "fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent",
+                "fixed top-0 inset-x-0 z-50 transition-all duration-300",
                 isScrolled
-                    ? "bg-background/80 backdrop-blur-md border-border/50 shadow-sm py-3"
-                    : "bg-transparent py-5"
+                    ? "bg-background/75 backdrop-blur-xl border-b border-border/50 shadow-[0_1px_30px_-12px_hsl(var(--primary)/0.2)] py-3"
+                    : "bg-transparent border-b border-transparent py-5"
             )}
         >
             <div className="container mx-auto px-4 flex items-center justify-between">
-                <div className="font-bold text-xl tracking-tighter">
-                    <Link href="#inicio" onClick={(e) => scrollToSection(e, "#inicio")}>
-                        Horyu<span className="text-primary">.</span>
-                    </Link>
-                </div>
+                <Link href="#inicio" onClick={(e) => scrollToSection(e, "#inicio")} className="font-headline font-bold text-xl tracking-tight">
+                    Horyu<span className="text-primary">.</span>
+                </Link>
 
-                <nav className="hidden md:flex gap-6 items-center">
+                <nav className="hidden md:flex gap-1 items-center">
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}
                             href={link.href}
                             onClick={(e) => scrollToSection(e, link.href)}
-                            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                            className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-accent/40"
                         >
                             {link.name}
                         </Link>
                     ))}
+                    <Button asChild size="sm" className="ml-3 rounded-full px-5">
+                        <Link href="#diagnostico" onClick={(e) => scrollToSection(e, "#diagnostico")}>Diagnóstico</Link>
+                    </Button>
                 </nav>
 
                 <button
-                    className="md:hidden p-2 text-foreground"
+                    className="md:hidden p-2 text-foreground rounded-md hover:bg-accent/40 transition-colors"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    aria-label="Menu"
                 >
-                    {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                    {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>
             </div>
 
             {isMobileMenuOpen && (
-                <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border/50 px-4 py-4 space-y-4 shadow-lg">
+                <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50 px-4 py-4 space-y-1 shadow-lg">
                     {navLinks.map((link) => (
                         <Link
                             key={link.name}
                             href={link.href}
                             onClick={(e) => scrollToSection(e, link.href)}
-                            className="block text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
+                            className="block px-3 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent/30 rounded-md transition-colors"
                         >
                             {link.name}
                         </Link>
                     ))}
+                    <div className="pt-2 px-3">
+                        <Button asChild size="sm" className="w-full rounded-full">
+                            <Link href="#diagnostico" onClick={(e) => scrollToSection(e, "#diagnostico")}>Iniciar Diagnóstico</Link>
+                        </Button>
+                    </div>
                 </div>
             )}
         </header>

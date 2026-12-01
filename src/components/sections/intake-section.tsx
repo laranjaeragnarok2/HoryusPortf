@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Send, CheckCircle } from 'lucide-react';
+import { Send, CheckCircle, ArrowRight } from 'lucide-react';
+import { Reveal } from '@/components/reveal';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // trocar pelo ID real
 
@@ -31,156 +32,88 @@ export default function IntakeSection() {
         }
     }
 
-    return (
-        <section id="diagnostico" className="bg-card border-t border-border py-16 sm:py-24">
-            <div className="container mx-auto px-4">
-                <div className="max-w-2xl mx-auto">
-                    <div className="text-center mb-10">
-                        <h2 className="text-3xl md:text-5xl font-bold tracking-tight font-headline mb-4">
-                            Vamos cultivar o <span className="text-primary italic">seu amanhã?</span>
-                        </h2>
-                        <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-                            O diagnóstico é o primeiro passo para a liberdade. Me conte sobre seu desafio e eu trarei as raízes técnicas.
-                        </p>
-                    </div>
+    const inputClass = "w-full bg-background/60 border border-border/70 rounded-xl px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all";
 
-                    {status === 'success' ? (
-                        <div className="flex flex-col items-center gap-4 py-16 text-center">
-                            <CheckCircle className="h-16 w-16 text-primary" />
-                            <h3 className="text-2xl font-bold">Diagnóstico recebido!</h3>
-                            <p className="text-muted-foreground max-w-md">
-                                Analisarei seu caso e entro em contato em até 24h com um plano personalizado. Fique de olho no e-mail.
+    return (
+        <section id="diagnostico" className="relative bg-card border-t border-border/50 py-20 sm:py-28 overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.08),transparent_60%)] pointer-events-none" />
+            <div className="container mx-auto px-4 relative">
+                <div className="max-w-3xl mx-auto">
+                    <Reveal>
+                        <div className="text-center mb-12">
+                            <p className="text-sm font-semibold tracking-[0.25em] uppercase text-primary mb-4">Vamos construir algo</p>
+                            <h2 className="text-3xl md:text-5xl font-bold font-headline mb-5 tracking-tight">
+                                Tem um projeto em mente?
+                            </h2>
+                            <p className="text-muted-foreground text-lg font-light max-w-xl mx-auto">
+                                Conte-me sobre sua ideia. Respondo em até 24h com um diagnóstico inicial honesto e sem compromisso.
                             </p>
                         </div>
+                    </Reveal>
+
+                    {status === 'success' ? (
+                        <Reveal>
+                            <div className="flex flex-col items-center gap-4 py-16 text-center rounded-2xl border border-primary/20 bg-primary/5">
+                                <div className="h-14 w-14 rounded-full bg-primary/15 flex items-center justify-center">
+                                    <CheckCircle className="text-primary w-7 h-7" />
+                                </div>
+                                <p className="text-xl font-semibold font-headline">Mensagem recebida!</p>
+                                <p className="text-muted-foreground">Vou responder em breve. Obrigado pelo contato.</p>
+                            </div>
+                        </Reveal>
                     ) : (
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            {/* Nome + Empresa */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="name" className="text-sm font-medium">
-                                        Seu nome *
-                                    </label>
-                                    <input
-                                        id="name"
-                                        name="name"
-                                        type="text"
-                                        required
-                                        placeholder="Arthur Horyu"
-                                        className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary transition"
-                                    />
+                        <Reveal delay={100}>
+                            <form onSubmit={handleSubmit} className="relative rounded-2xl border border-border/60 bg-background/40 backdrop-blur-sm p-6 sm:p-8 shadow-[0_20px_60px_-30px_hsl(var(--primary)/0.2)] space-y-5">
+                                <div className="grid sm:grid-cols-2 gap-5">
+                                    <div className="space-y-2">
+                                        <label htmlFor="nome" className="text-sm font-medium">Nome</label>
+                                        <input id="nome" name="nome" required placeholder="Seu nome" className={inputClass} />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label htmlFor="email" className="text-sm font-medium">E-mail</label>
+                                        <input id="email" name="email" type="email" required placeholder="voce@empresa.com" className={inputClass} />
+                                    </div>
                                 </div>
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="company" className="text-sm font-medium">
-                                        Empresa / Projeto
-                                    </label>
-                                    <input
-                                        id="company"
-                                        name="company"
-                                        type="text"
-                                        placeholder="Nome da Minha Empresa"
-                                        className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary transition"
-                                    />
-                                </div>
-                            </div>
 
-                            {/* Segmento */}
-                            <div className="flex flex-col gap-2">
-                                <label htmlFor="segment" className="text-sm font-medium">
-                                    Qual melhor descreve seu negócio? *
-                                </label>
-                                <select
-                                    id="segment"
-                                    name="segment"
-                                    required
-                                    className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary transition"
-                                >
-                                    <option value="">Selecione...</option>
-                                    <option value="negocio-local">Negócio local (loja, serviço, restaurante)</option>
-                                    <option value="b2b">Empresa B2B / Consultoria</option>
-                                    <option value="startup">Startup / MVP</option>
-                                    <option value="ecommerce">E-commerce / Loja virtual</option>
-                                    <option value="produtor-cultural">Produtor cultural / Eventos</option>
-                                    <option value="outro">Outro</option>
-                                </select>
-                            </div>
-
-                            {/* Dor principal */}
-                            <div className="flex flex-col gap-2">
-                                <label htmlFor="pain" className="text-sm font-medium">
-                                    O que impede seu negócio de escalar hoje? *
-                                </label>
-                                <textarea
-                                    id="pain"
-                                    name="pain"
-                                    required
-                                    rows={4}
-                                    placeholder="Ex: Não tenho presença digital, meu site não converte, gasto muito com ferramentas..."
-                                    className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary transition resize-none"
-                                />
-                            </div>
-
-                            {/* Orçamento + Urgência */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="budget" className="text-sm font-medium">
-                                        Orçamento estimado *
-                                    </label>
-                                    <select
-                                        id="budget"
-                                        name="budget"
-                                        required
-                                        className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary transition"
-                                    >
+                                <div className="space-y-2">
+                                    <label htmlFor="tipo" className="text-sm font-medium">Tipo de projeto</label>
+                                    <select id="tipo" name="tipo" required className={inputClass}>
                                         <option value="">Selecione...</option>
-                                        <option value="ate-2k">Até R$ 2.000</option>
-                                        <option value="2k-5k">R$ 2.000 – 5.000</option>
-                                        <option value="5k-15k">R$ 5.000 – 15.000</option>
-                                        <option value="15k+">R$ 15.000+</option>
+                                        <option value="landing-page">Landing Page / Site</option>
+                                        <option value="sistema">Sistema / App</option>
+                                        <option value="automacao">Automação / IA</option>
+                                        <option value="design">Design / Branding</option>
+                                        <option value="audiovisual">Audiovisual</option>
+                                        <option value="outro">Outro</option>
                                     </select>
                                 </div>
-                                <div className="flex flex-col gap-2">
-                                    <label htmlFor="urgency" className="text-sm font-medium">
-                                        Urgência *
-                                    </label>
-                                    <select
-                                        id="urgency"
-                                        name="urgency"
+
+                                <div className="space-y-2">
+                                    <label htmlFor="mensagem" className="text-sm font-medium">O que você precisa?</label>
+                                    <textarea
+                                        id="mensagem"
+                                        name="mensagem"
                                         required
-                                        className="rounded-lg border border-border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary transition"
-                                    >
-                                        <option value="">Selecione...</option>
-                                        <option value="imediato">Preciso agora (urgente)</option>
-                                        <option value="1-3-meses">Em 1 a 3 meses</option>
-                                        <option value="explorando">Ainda explorando</option>
-                                    </select>
+                                        rows={5}
+                                        placeholder="Descreva brevemente seu projeto, objetivo ou problema..."
+                                        className={${inputClass} resize-none}
+                                    />
                                 </div>
-                            </div>
 
-                            {status === 'error' && (
-                                <p className="text-sm text-destructive text-center">
-                                    Algo deu errado. Tente novamente ou entre em contato por e-mail.
-                                </p>
-                            )}
-
-                            <Button
-                                type="submit"
-                                size="lg"
-                                disabled={status === 'loading'}
-                                className="w-full"
-                            >
-                                {status === 'loading' ? (
-                                    'Enviando...'
-                                ) : (
-                                    <>
-                                        <Send className="mr-2 h-4 w-4" /> Enviar meu desafio
-                                    </>
+                                {status === 'error' && (
+                                    <p className="text-sm text-destructive">Algo deu errado. Tente novamente ou mande um e-mail direto.</p>
                                 )}
-                            </Button>
 
-                            <p className="text-xs text-muted-foreground text-center">
-                                Sem spam. Suas respostas são usadas apenas para personalizar o diagnóstico.
-                            </p>
-                        </form>
+                                <div className="flex flex-col sm:flex-row gap-3 sm:items-center pt-2">
+                                    <Button type="submit" size="lg" disabled={status === 'loading'} className="rounded-full px-8">
+                                        {status === 'loading' ? 'Enviando...' : (<>Enviar mensagem <Send className="ml-2 h-4 w-4" /></>)}
+                                    </Button>
+                                    <a href="mailto:1horyuarthur@gmail.com" className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-2">
+                                        ou mandar e-mail direto <ArrowRight className="h-4 w-4" />
+                                    </a>
+                                </div>
+                            </form>
+                        </Reveal>
                     )}
                 </div>
             </div>

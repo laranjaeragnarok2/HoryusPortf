@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import React, { useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Reveal } from "@/components/reveal";
 
 export type ProjectCategory = "Sites & Comercial" | "Sistemas & Produtos" | "IA & Automação";
 
@@ -302,11 +303,13 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
             <section id="portfolio" className="py-16 sm:py-24 space-y-24">
                 <div className="bg-background">
                     <div className="container mx-auto px-4">
-                        <SectionTitle
-                            icon={Code}
-                            title="Projetos em Destaque"
-                            description="Uma seleção de trabalhos em tecnologia, design e produto — do comercial ao técnico, com foco em resultado e experiência."
-                        />
+                        <Reveal>
+                            <SectionTitle
+                                icon={Code}
+                                title="Projetos em Destaque"
+                                description="Uma seleção de trabalhos em tecnologia, design e produto — do comercial ao técnico, com foco em resultado e experiência."
+                            />
+                        </Reveal>
 
                         <div className="flex flex-wrap justify-center gap-2 mb-8">
                             {categories.map((category) => {
@@ -355,12 +358,16 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
                 </div>
                 <div className="bg-card">
                     <div className="container mx-auto px-4 py-16 sm:py-24">
-                        <SectionTitle
-                            icon={Film}
-                            title="Olhar Criativo"
-                            description="explorações do mundo de maneira visual, com foto video e produção de experiências"
-                        />
-                        <AudiovisualMosaic projects={audiovisualProjects} onProjectSelect={handleProjectSelect} />
+                        <Reveal>
+                            <SectionTitle
+                                icon={Film}
+                                title="Olhar Criativo"
+                                description="Explorações visuais do mundo através de fotografia, vídeo e produção de experiências."
+                            />
+                        </Reveal>
+                        <Reveal delay={100}>
+                            <AudiovisualMosaic projects={audiovisualProjects} onProjectSelect={handleProjectSelect} />
+                        </Reveal>
                     </div>
                 </div>
             </section>
