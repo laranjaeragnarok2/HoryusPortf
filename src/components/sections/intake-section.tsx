@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Send, CheckCircle, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // trocar pelo ID real
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyznwnqk'; // atualizar com endpoint real do Formspree
 
 export default function IntakeSection() {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -101,7 +101,7 @@ export default function IntakeSection() {
                                 </div>
 
                                 {status === 'error' && (
-                                    <p className="text-sm text-destructive">Algo deu errado. Tente novamente ou mande um e-mail direto.</p>
+                                    <p className="text-sm text-destructive">Algo deu errado. Tente novamente ou envie e-mail direto para <a href="mailto:1horyuarthur@gmail.com" className="underline">1horyuarthur@gmail.com</a>.</p>
                                 )}
 
                                 <div className="flex flex-col sm:flex-row gap-3 sm:items-center pt-2">

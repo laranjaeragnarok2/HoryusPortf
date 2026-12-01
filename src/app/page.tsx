@@ -156,6 +156,7 @@ const techProjects: Project[] = [
         hint: "recanto ponte de pedra tourism website",
         link: "https://pontedepedra.tur.br/",
         tags: ["Next.js", "Tailwind CSS", "Bento Grid", "SEO"],
+        result: "Resultado: excelente desempenho em buscas no Google e aumento real de agendamentos e contatos para o negócio.",
         className: "",
         category: "Sites & Comercial"
     },
@@ -196,6 +197,7 @@ const techProjects: Project[] = [
         hint: "msp group organic stack",
         link: "https://msp.group",
         tags: ["NextAuth", "Firebase", "Automation", "Organic Identity"],
+        result: "Resultado: excelente performance em buscas no Google e aumento de agendamentos/contatos para o negócio.",
         className: "md:col-span-1",
         category: "Sistemas & Produtos",
         featured: true
@@ -207,6 +209,7 @@ const techProjects: Project[] = [
         hint: "agencia metrica conversion lp",
         link: "https://github.com/laranjaeragnarok2/agencia-metrica",
         tags: ["Next.js", "Performance Ops", "CRO", "Local Business"],
+        result: "Resultado: estrutura orientada a performance para campanhas e captação de leads.",
         className: "md:col-span-1",
         category: "Sites & Comercial",
         featured: true

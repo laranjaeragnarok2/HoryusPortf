@@ -25,6 +25,7 @@ export type Project = {
     className: string;
     category: ProjectCategory;
     featured?: boolean;
+    result?: string;
 };
 
 type AudiovisualProject = {
@@ -150,6 +151,11 @@ const ProjectCard = ({ item }: { item: Project }) => {
                     <CardDescription className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                         {item.description}
                     </CardDescription>
+                    {item.result && (
+                        <p className="text-[11px] text-primary/90 font-medium leading-relaxed border-l border-primary/30 pl-2">
+                            {item.result}
+                        </p>
+                    )}
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                     {item.tags.slice(0, 3).map(tag => (

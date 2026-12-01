@@ -21,6 +21,7 @@ export function Navbar() {
     const navLinks = [
         { name: "Início", href: "#inicio" },
         { name: "Sobre", href: "#sobre" },
+        { name: "Método", href: "#metodo" },
         { name: "Projetos", href: "#portfolio" },
         { name: "Trajetória", href: "#experiencia" },
         { name: "Criativo", href: "#criativo" },

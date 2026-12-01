@@ -11,8 +11,18 @@ type Props = {
 export function Reveal({ children, className, delay = 0 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion) { setVisible(true); return; }
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
@@ -26,7 +36,11 @@ export function Reveal({ children, className, delay = 0 }: Props) {
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, []);
+  }, [reduceMotion]);
+
+  if (reduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <div
@@ -36,7 +50,7 @@ export function Reveal({ children, className, delay = 0 }: Props) {
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
         className
       )}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: visible ? ${delay}ms : "0ms" }}
     >
       {children}
     </div>
