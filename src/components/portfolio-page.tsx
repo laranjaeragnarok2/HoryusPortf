@@ -24,11 +24,11 @@ export default function PortfolioPage({ techProjects, videoProjects }: Portfolio
                 <AboutSection />
                 <MethodSection />
                 <PortfolioSection techProjects={techProjects} />
-                <ExperienceSection />
                 <div id="criativo" className="scroll-mt-16">
                     <VideoSection projects={videoProjects} />
                     <SkillsSection />
                 </div>
+                <ExperienceSection />
                 <IntakeSection />
                 <FooterSection />
             </div>

@@ -23,8 +23,8 @@ export function Navbar() {
         { name: "Sobre", href: "#sobre" },
         { name: "Método", href: "#metodo" },
         { name: "Projetos", href: "#portfolio" },
-        { name: "Trajetória", href: "#experiencia" },
         { name: "Criativo", href: "#criativo" },
+        { name: "Trajetória", href: "#experiencia" },
     ];
 
     const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
