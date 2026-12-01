@@ -1,17 +1,15 @@
-
 "use client"
-import { Card, CardDescription, CardFooter, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Film, Code, Github, X, Video } from "lucide-react";
+import { ArrowUpRight, Film, Code, Github, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import React, { useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
-// This is now a type definition, the actual data is in page.tsx
 export type ProjectCategory = "Sites & Comercial" | "Sistemas & Produtos" | "IA & Automação";
 
 export type Project = {
@@ -107,75 +105,77 @@ const audiovisualProjects: AudiovisualProject[] = [
     },
 ];
 
-
 const SectionTitle = ({ icon: Icon, title, description }: { icon: React.ElementType, title: string, description: string }) => (
-    <div className="text-center mb-12">
-        <Icon className="mx-auto h-12 w-12 text-primary mb-4" />
+    <div className="text-center mb-10">
+        <Icon className="mx-auto h-11 w-11 text-primary mb-4" />
         <h2 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             {title}
         </h2>
-        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">{description}</p>
+        <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted-foreground">{description}</p>
     </div>
 );
 
 const CATEGORY_ORDER: ProjectCategory[] = ["Sites & Comercial", "Sistemas & Produtos", "IA & Automação"];
 
-const ProjectCard = ({ item, featured = false }: { item: Project; featured?: boolean }) => (
-    <Card className={cn(
-        "bg-card group overflow-hidden flex flex-col h-full border border-border/60 hover:border-primary/60 transition-all duration-300 shadow-sm hover:shadow-lg",
-        featured && "md:flex-row"
-    )}>
-        <div className={cn("relative overflow-hidden w-full shrink-0", featured ? "md:w-[55%] aspect-[16/10] md:aspect-auto md:min-h-[360px]" : "aspect-[16/9]")}>
-            <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                data-ai-hint={item.hint}
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-            <div className="absolute top-4 left-4 flex gap-2">
-                <Badge className="bg-background/90 text-foreground hover:bg-background/90">{item.category}</Badge>
-                {featured && <Badge variant="secondary" className="bg-primary text-primary-foreground hover:bg-primary/90">Destaque</Badge>}
+const ProjectCard = ({ item }: { item: Project }) => {
+    const content = (
+        <Card className="group h-full overflow-hidden border-border/50 bg-card/80 backdrop-blur-sm hover:border-primary/40 hover:bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_-12px_hsl(var(--primary)/0.25)]">
+            <div className="relative aspect-[16/10] overflow-hidden">
+                <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    data-ai-hint={item.hint}
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-60" />
+                <div className="absolute top-3 left-3">
+                    <span className="text-[10px] font-medium tracking-wide uppercase px-2 py-1 rounded-md bg-background/80 backdrop-blur text-foreground/80 border border-border/50">
+                        {item.category}
+                    </span>
+                </div>
+                {item.link && (
+                    <div className="absolute top-3 right-3 h-8 w-8 rounded-full bg-background/80 backdrop-blur border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ArrowUpRight className="h-4 w-4 text-foreground" />
+                    </div>
+                )}
             </div>
-        </div>
-        <div className={cn("p-6 flex flex-col flex-grow justify-between", featured && "md:w-[45%] md:p-8")}>
-            <div className="space-y-3 mb-5">
-                <CardTitle className={cn("font-bold leading-tight", featured ? "text-2xl md:text-3xl" : "text-xl line-clamp-2")}>{item.title}</CardTitle>
-                <CardDescription className={cn("text-muted-foreground leading-relaxed", featured ? "text-base line-clamp-5" : "text-sm line-clamp-3")}>
-                    {item.description}
-                </CardDescription>
-            </div>
-            <CardFooter className="p-0 pt-4 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mt-auto border-t border-border/50">
-                <div className="flex flex-wrap gap-1.5 items-center">
-                    {item.tags.slice(0, featured ? 6 : 4).map(tag => <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0.5">{tag}</Badge>)}
-                    {item.specialLink && item.specialLinkText && (
-                        <Link href={item.specialLink} target="_blank" rel="noopener noreferrer" className="relative overflow-hidden text-xs bg-primary/20 text-primary-foreground/80 px-2 py-1 rounded transition-all duration-300 reflection hover:reflection hover:bg-primary/80 hover:text-primary-foreground hover:-translate-y-px cursor-pointer">
-                            {item.specialLinkText}
-                        </Link>
+            <div className="p-4 sm:p-5 flex flex-col gap-3">
+                <div className="space-y-1.5">
+                    <CardTitle className="text-base sm:text-lg font-semibold leading-snug line-clamp-1 group-hover:text-primary transition-colors">
+                        {item.title}
+                    </CardTitle>
+                    <CardDescription className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                        {item.description}
+                    </CardDescription>
+                </div>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.tags.slice(0, 3).map(tag => (
+                        <span key={tag} className="text-[11px] px-2 py-0.5 rounded-md bg-secondary/70 text-secondary-foreground/80">
+                            {tag}
+                        </span>
+                    ))}
+                    {item.tags.length > 3 && (
+                        <span className="text-[11px] px-2 py-0.5 text-muted-foreground">+{item.tags.length - 3}</span>
                     )}
                 </div>
-                {item.link ? (
-                    <Button asChild variant={featured ? "default" : "ghost"} size="sm" className="shrink-0 self-start sm:self-auto">
-                        <Link href={item.link} target="_blank" rel="noopener noreferrer">
-                            Ver projeto <ArrowRight className="ml-1 h-4 w-4" />
-                        </Link>
-                    </Button>
-                ) : (
-                    <span className="text-xs text-muted-foreground shrink-0">Case interno</span>
+                {!item.link && (
+                    <span className="text-[11px] text-muted-foreground/70">Case interno</span>
                 )}
-            </CardFooter>
-        </div>
-    </Card>
-);
+            </div>
+        </Card>
+    );
 
-const ProjectGrid = ({ projects, featured = false }: { projects: Project[]; featured?: boolean }) => (
-    <div className={cn("grid gap-8 items-stretch", featured ? "grid-cols-1" : "grid-cols-1 md:grid-cols-2 xl:grid-cols-3")}>
-        {projects.map((item) => (
-            <ProjectCard key={item.title} item={item} featured={featured} />
-        ))}
-    </div>
-);
+    if (item.link) {
+        return (
+            <Link href={item.link} target="_blank" rel="noopener noreferrer" className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl">
+                {content}
+            </Link>
+        );
+    }
+    return <div className="h-full">{content}</div>;
+};
 
 const MosaicCellContent = ({ project, onMouseEnter, onMouseLeave }: { project: AudiovisualProject; onMouseEnter?: () => void; onMouseLeave?: () => void; }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -228,17 +228,10 @@ const MosaicCellContent = ({ project, onMouseEnter, onMouseLeave }: { project: A
     );
 };
 
-
 const MosaicCell = ({ project, onSelect }: { project: AudiovisualProject, onSelect: () => void }) => {
-    const [isHovered, setIsHovered] = useState(false);
-
     return (
         <div className={cn(project.span, 'h-full')} onClick={onSelect}>
-            <MosaicCellContent
-                project={project}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-            />
+            <MosaicCellContent project={project} />
         </div>
     )
 }
@@ -278,12 +271,11 @@ const Lightbox = ({ project, open, onOpenChange }: { project: AudiovisualProject
     );
 };
 
-
 interface PortfolioSectionProps {
     techProjects: Project[];
 }
 
-const INITIAL_VISIBLE_PROJECTS = 6;
+const INITIAL_VISIBLE_PROJECTS = 9;
 
 export default function PortfolioSection({ techProjects }: PortfolioSectionProps) {
     const [activeCategory, setActiveCategory] = useState<"Todos" | ProjectCategory>("Todos");
@@ -298,10 +290,8 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
 
     const categories = ["Todos", ...CATEGORY_ORDER.filter(c => techProjects.some(p => p.category === c))] as const;
     const filteredProjects = activeCategory === "Todos" ? techProjects : techProjects.filter(p => p.category === activeCategory);
-    const featuredProjects = filteredProjects.filter(p => p.featured);
-    const regularProjects = filteredProjects.filter(p => !p.featured);
-    const projectsToShow = regularProjects.slice(0, visibleCount);
-    const hasMore = visibleCount < regularProjects.length;
+    const projectsToShow = filteredProjects.slice(0, visibleCount);
+    const hasMore = visibleCount < filteredProjects.length;
 
     useEffect(() => {
         setVisibleCount(INITIAL_VISIBLE_PROJECTS);
@@ -315,46 +305,49 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
                         <SectionTitle
                             icon={Code}
                             title="Projetos em Destaque"
-                            description="Uma seleção de trabalhos em tecnologia, design e produto, com foco em projetos comerciais, sistemas e experiências digitais."
+                            description="Uma seleção de trabalhos em tecnologia, design e produto — do comercial ao técnico, com foco em resultado e experiência."
                         />
 
-                        <div className="flex flex-wrap justify-center gap-2 mb-10">
-                            {categories.map((category) => (
-                                <Button
-                                    key={category}
-                                    variant={activeCategory === category ? "default" : "outline"}
-                                    size="sm"
-                                    onClick={() => setActiveCategory(category)}
-                                    className="rounded-full"
-                                >
-                                    {category}
-                                </Button>
+                        <div className="flex flex-wrap justify-center gap-2 mb-8">
+                            {categories.map((category) => {
+                                const count = category === "Todos" ? techProjects.length : techProjects.filter(p => p.category === category).length;
+                                const active = activeCategory === category;
+                                return (
+                                    <button
+                                        key={category}
+                                        onClick={() => setActiveCategory(category)}
+                                        className={cn(
+                                            "px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border",
+                                            active
+                                                ? "bg-primary text-primary-foreground border-primary shadow-sm"
+                                                : "bg-transparent text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
+                                        )}
+                                    >
+                                        {category}
+                                        <span className={cn("ml-2 text-xs", active ? "text-primary-foreground/80" : "text-muted-foreground/70")}>{count}</span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                            {projectsToShow.map((item, i) => (
+                                <div key={item.title} className="animate-in fade-in slide-in-from-bottom-2 duration-500" style={{ animationDelay: `${Math.min(i, 8) * 40}ms`, animationFillMode: 'both' }}>
+                                    <ProjectCard item={item} />
+                                </div>
                             ))}
                         </div>
 
-                        {featuredProjects.length > 0 && (
-                            <div className="mb-12 space-y-6">
-                                <div className="flex items-center gap-3">
-                                    <div className="h-px flex-1 bg-border" />
-                                    <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Destaques comerciais</span>
-                                    <div className="h-px flex-1 bg-border" />
-                                </div>
-                                <ProjectGrid projects={featuredProjects} featured />
-                            </div>
-                        )}
-
-                        <ProjectGrid projects={projectsToShow} />
-
-                        <div className="text-center mt-12 flex flex-col sm:flex-row gap-3 justify-center">
+                        <div className="text-center mt-10 flex flex-col sm:flex-row gap-3 justify-center items-center">
                             {hasMore && (
-                                <Button onClick={() => setVisibleCount((c) => c + 6)} size="lg" variant="outline">
-                                    Ver mais projetos
+                                <Button onClick={() => setVisibleCount((c) => c + 6)} size="lg" variant="outline" className="min-w-[180px]">
+                                    Ver mais {Math.min(6, filteredProjects.length - visibleCount)} projetos
                                 </Button>
                             )}
-                            <Button asChild size="lg">
+                            <Button asChild size="lg" variant={hasMore ? "ghost" : "default"}>
                                 <Link href="https://github.com/laranjaeragnarok2" target="_blank" rel="noopener noreferrer">
-                                    <Github className="mr-2" />
-                                    Ver Todos no GitHub
+                                    <Github className="mr-2 h-4 w-4" />
+                                    GitHub
                                 </Link>
                             </Button>
                         </div>
