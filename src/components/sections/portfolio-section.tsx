@@ -306,7 +306,7 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
 
     return (
         <>
-            <section id="portfolio" className="py-16 sm:py-24 space-y-24">
+            <section id="portfolio" className="py-20 sm:py-28 space-y-24">
                 <div className="bg-background">
                     <div className="container mx-auto px-4">
                         <Reveal>
