@@ -23,7 +23,7 @@ const SectionTitle = ({ icon: Icon, title, description }: { icon: React.ElementT
 const VideoPlayer = ({ youtubeId, title }: { youtubeId: string, title: string }) => (
     <div className="aspect-video overflow-hidden rounded-2xl border border-border/60 bg-black shadow-lg shadow-black/20 ring-1 ring-white/5">
         <iframe
-            src={https://www.youtube.com/embed/}
+            src={`https://www.youtube.com/embed/${youtubeId}`}
             title={title}
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

@@ -96,7 +96,7 @@ export default function IntakeSection() {
                                         required
                                         rows={5}
                                         placeholder="Descreva brevemente seu projeto, objetivo ou problema..."
-                                        className={${inputClass} resize-none}
+                                        className={`${inputClass} resize-none`}
                                     />
                                 </div>
 

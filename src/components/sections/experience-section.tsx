@@ -68,10 +68,9 @@ export default function ExperienceSection() {
                             const left = index % 2 === 0;
                             return (
                                 <Reveal key={index} delay={index * 70}>
-                                    <div className={
-elative md:flex }>
+                                    <div className={`relative md:flex ${left ? 'md:justify-start' : 'md:justify-end'}`}>
                                         <div className="absolute left-4 md:left-1/2 top-7 h-3 w-3 rounded-full bg-primary shadow-[0_0_0_4px_hsl(var(--background)),0_0_0_5px_hsl(var(--primary)/0.4)] -translate-x-[5px] md:-translate-x-1.5" />
-                                        <div className={ml-12 md:ml-0 md:w-[calc(50%-2rem)] }>
+                                        <div className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${left ? 'md:pr-0' : 'md:pl-0'}`}>
                                             <div className="group relative rounded-2xl border border-border/60 bg-card/70 backdrop-blur-sm p-6 transition-all duration-300 hover:border-primary/35 hover:shadow-[0_10px_40px_-20px_hsl(var(--primary)/0.35)]">
                                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
                                                     <span className="text-xs font-semibold tracking-widest uppercase text-primary">{exp.period}</span>
