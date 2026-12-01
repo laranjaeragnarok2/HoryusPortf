@@ -1,6 +1,6 @@
 import { Code, Palette, Server, Database, Cloud, Smartphone, AppWindow, Users, Megaphone, Clapperboard, Sparkles, SprayCan } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Reveal } from "@/components/reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/reveal";
 
 type SkillItem = {
     name: string;
@@ -216,13 +216,13 @@ export default function SkillsSection() {
                         </p>
                     </div>
                 </Reveal>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {skillsData.map((skill, i) => (
-                        <Reveal key={skill.category} delay={i * 40}>
+                <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {skillsData.map((skill) => (
+                        <StaggerItem key={skill.category} className="h-full">
                             <SkillCard {...skill} />
-                        </Reveal>
+                        </StaggerItem>
                     ))}
-                </div>
+                </Stagger>
             </div>
         </section>
     );

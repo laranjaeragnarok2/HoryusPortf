@@ -1,5 +1,5 @@
 import { Sprout, Layers, TrendingUp } from 'lucide-react';
-import { Reveal } from '@/components/reveal';
+import { Reveal, Stagger, StaggerItem } from '@/components/reveal';
 
 const steps = [
   {
@@ -41,9 +41,9 @@ export default function MethodSection() {
           </div>
         </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {steps.map((step, i) => (
-            <Reveal key={step.phase} delay={i * 100}>
+        <Stagger className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {steps.map((step) => (
+            <StaggerItem key={step.phase} className="h-full">
               <div className="group relative h-full rounded-2xl border border-border/60 bg-card/50 backdrop-blur-sm p-7 transition-all duration-300 hover:border-primary/35 hover:-translate-y-1 hover:shadow-[0_16px_50px_-20px_hsl(var(--primary)/0.3)]">
                 <div className="flex items-center justify-between mb-6">
                   <div className="h-12 w-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
@@ -55,9 +55,9 @@ export default function MethodSection() {
                 <p className="text-sm text-primary/80 font-medium mb-3">{step.subtitle}</p>
                 <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
               </div>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

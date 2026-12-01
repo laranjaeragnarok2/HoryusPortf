@@ -1,42 +1,60 @@
+"use client";
 import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Mail, ArrowDown } from 'lucide-react';
 import Link from 'next/link';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 
 export default function HeroSection() {
+    const ref = useRef<HTMLElement | null>(null);
+    const reduce = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+    const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+    const glowY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+    const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0.35]);
+
+    const ease = [0.22, 1, 0.36, 1] as const;
+    const v = (delay: number) => reduce ? {} : ({
+        initial: { opacity: 0, y: 28, filter: "blur(12px)" },
+        animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+        transition: { duration: 0.8, delay, ease },
+    });
+
     return (
         <section
+            ref={ref}
             id="inicio"
-            className="relative min-h-screen flex flex-col items-center justify-center text-left p-6 md:p-12 overflow-hidden bg-[#081208]"
+            className="relative min-h-[100svh] flex flex-col items-center justify-center text-left p-6 md:p-12 overflow-hidden bg-[#081208]"
         >
-            <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-80 animate-[ken-burns_30s_ease-in-out_infinite_alternate]"
-                style={{ backgroundImage: 'url(/background-hero.jpeg)' }}
+            <motion.div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-75 will-change-transform"
+                style={{ backgroundImage: 'url(/background-hero.jpeg)', y: reduce ? 0 : bgY, scale: 1.05 }}
             />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,hsl(var(--primary)/0.18),transparent_55%),radial-gradient(ellipse_at_70%_80%,hsl(var(--primary)/0.08),transparent_50%)] z-0" />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/40 to-background z-0" />
+            <motion.div style={{ y: reduce ? 0 : glowY }} className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,hsl(var(--primary)/0.20),transparent_55%),radial-gradient(ellipse_at_70%_80%,hsl(var(--primary)/0.10),transparent_50%)] z-0" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/45 to-background z-0" />
             <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.07)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.07)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)] z-0" />
 
-            <div className="relative z-10 max-w-5xl w-full mx-auto">
-                <div className="mb-8 overflow-hidden">
-                    <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-primary tracking-[0.25em] uppercase animate-in fade-in slide-in-from-bottom-4 duration-700">
-                        <span className="h-px w-8 bg-primary/60" />
-                        Horyu Arthur — Estrategista & Desenvolvedor
-                    </p>
+            <motion.div style={{ opacity: reduce ? 1 : fade }} className="relative z-10 max-w-5xl w-full mx-auto">
+                <motion.p {...v(0.05)} className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-primary tracking-[0.25em] uppercase mb-8">
+                    <span className="h-px w-8 bg-primary/60" />
+                    Horyu Arthur — Estrategista & Desenvolvedor
+                </motion.p>
+
+                <div className="overflow-hidden mb-8">
+                    <motion.h1 {...v(0.12)} className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight font-headline leading-[0.95]">
+                        Tecnologia com alma.
+                        <br />
+                        <span className="text-muted-foreground/60 italic font-light">Estratégia com raízes.</span>
+                    </motion.h1>
                 </div>
 
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-8 font-headline leading-[0.95] animate-in fade-in slide-in-from-bottom-8 duration-700 delay-150">
-                    Tecnologia com alma.
-                    <br />
-                    <span className="text-muted-foreground/60 italic font-light">Estratégia com raízes.</span>
-                </h1>
-
-                <div className="max-w-xl animate-in fade-in slide-in-from-bottom-12 duration-700 delay-300">
+                <motion.div {...v(0.24)} className="max-w-xl">
                     <p className="text-lg md:text-xl text-muted-foreground mb-10 leading-relaxed font-light">
                         Construindo ecossistemas digitais que respiram, evoluem e geram impacto autêntico para o seu negócio.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                        <Button asChild size="lg" className="rounded-full px-8 py-6 text-base font-semibold shadow-[0_0_30px_-8px_hsl(var(--primary)/0.6)] hover:shadow-[0_0_40px_-6px_hsl(var(--primary)/0.75)] transition-all">
+                        <Button asChild size="lg" className="rounded-full px-8 py-6 text-base font-semibold shadow-[0_0_30px_-8px_hsl(var(--primary)/0.6)] hover:shadow-[0_0_40px_-6px_hsl(var(--primary)/0.75)] transition-shadow">
                             <Link href="#diagnostico">Cultivar meu Projeto</Link>
                         </Button>
                         <Link
@@ -55,8 +73,8 @@ export default function HeroSection() {
                         <span className="h-px w-12 bg-border" />
                         <span className="text-xs tracking-widest uppercase text-muted-foreground/60">Rio Verde, BR</span>
                     </div>
-                </div>
-            </div>
+                </motion.div>
+            </motion.div>
 
             <div className="absolute left-6 bottom-12 hidden md:block z-20">
                 <p className="text-[9px] uppercase tracking-[0.6em] text-muted-foreground/35 [writing-mode:vertical-rl] rotate-180 font-medium">
@@ -64,9 +82,14 @@ export default function HeroSection() {
                 </p>
             </div>
 
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-10 opacity-40">
-                <ArrowDown className="h-5 w-5 text-muted-foreground" />
-            </div>
+            <motion.div
+                aria-hidden
+                className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-muted-foreground/50"
+                animate={reduce ? undefined : { y: [0, 6, 0] }}
+                transition={reduce ? undefined : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            >
+                <ArrowDown className="h-5 w-5" />
+            </motion.div>
         </section>
     );
 }
