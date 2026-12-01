@@ -5,6 +5,96 @@ import type { VideoProject } from "@/components/sections/video-section";
 
 const techProjects: Project[] = [
     {
+        title: "42Riders — Expedição & Diário de Bordo",
+        description: "Site de uma página para a expedição de bike Uruçuca–Belém do Pará pelo litoral, com diário de bordo editável por painel próprio. Posts em JSON, sem banco, com PHP puro, Quill e Leaflet para funcionar bem mesmo com internet limitada.",
+        image: "/42riders.jpg",
+        hint: "42riders cycling expedition travel diary",
+        link: "",
+        tags: ["PHP", "Leaflet", "Microblog", "Painel Admin", "Offline-first"],
+        className: ""
+    },
+    {
+        title: "Camping Cactus — Landing Page",
+        description: "Landing page estática para o Camping Cactus em Itacaré-BA, apresentando barracas, motorhome e chalés com foco em reserva direta, localização e experiência do anfitrião. Projeto comercial publicado em Vercel.",
+        image: "/camping-cactus.jpg",
+        hint: "camping cactus itacare landing page",
+        link: "https://camping-cactus.vercel.app",
+        tags: ["HTML5", "CSS3", "Landing Page", "Vercel", "SEO"],
+        className: ""
+    },
+    {
+        title: "CRM Itacaré — Prospecção Inteligente",
+        description: "CRM web para prospecção de negócios em Itacaré-BA, com dashboard, leads, pipeline kanban, templates de abordagem, BrandKit e geração de dossiês de referência. Funciona no navegador com recursos locais opcionais.",
+        image: "/crm-itacare.jpg",
+        hint: "crm itacare sales prospecting dashboard",
+        link: "https://42bikes.github.io/crm/",
+        tags: ["CRM", "JavaScript", "Kanban", "BrandKit", "PWA"],
+        className: ""
+    },
+    {
+        title: "Fertur — Prévia de Site",
+        description: "Prévia de página única para a Fertur Transporte e Turismo em Itacaré, construída com identidade visual do cliente, serviços reais e CTA de contato. Demonstração estática focada em clareza comercial e conversão.",
+        image: "/fertur-previa.jpg",
+        hint: "fertur transport tourism website preview",
+        link: "https://fertur-previa.vercel.app",
+        tags: ["HTML5", "CSS3", "JavaScript", "Landing Page", "Turismo"],
+        className: ""
+    },
+    {
+        title: "Bahia Turismo — Prévia de Site",
+        description: "Prévia da nova home da Bahia Turismo com catálogo de passeios, transfers, painel de detalhes, reserva por WhatsApp e suporte a 6 idiomas. Projeto focado em experiência do viajante e operação comercial.",
+        image: "/bahiaturismo-previa.jpg",
+        hint: "bahia turismo tours transfers multilingual website",
+        link: "https://bahiaturismo-previa.vercel.app",
+        tags: ["JavaScript", "i18n", "UX", "WhatsApp", "Turismo"],
+        className: ""
+    },
+    {
+        title: "Mascarenhas Rent a Car — Prévia de Site",
+        description: "Demonstração de site para locadora de carros, motos e scooters em Itacaré, com frota, condições de aluguel, FAQ e contato via WhatsApp. Estrutura leve, multilíngue e orientada à confiança do cliente.",
+        image: "/mascarenhas-previa.jpg",
+        hint: "mascarenhas rent a car motorcycles website preview",
+        link: "https://mascarenhas-previa.vercel.app",
+        tags: ["HTML5", "CSS3", "i18n", "Landing Page", "Local Business"],
+        className: ""
+    },
+    {
+        title: "PDV Sítio Vei Chico — Ponto de Venda Offline",
+        description: "Sistema de PDV para fábrica de chocolate com operação 100% offline, caixa, estoque, clientes, fidelidade, eventos e PDV de campo mobile. Projeto robusto com SQLite, PHP e fluxos pensados para uso real no balcão.",
+        image: "/pdv-sitioveichico.jpg",
+        hint: "pdv point of sale offline chocolate factory",
+        link: "",
+        tags: ["PHP", "SQLite", "Offline-first", "PDV", "Mobile"],
+        className: ""
+    },
+    {
+        title: "Cacau Parazinho — Vitrine Digital",
+        description: "Landing page e vitrine do Cacau Parazinho no Sul da Bahia, com narrativa de origem na cabruca, apresentação de produto e direção visual voltada a valorizar o cacau orgânico direto do produtor.",
+        image: "/projeto-cacau.jpg",
+        hint: "cacau parazinho chocolate origin landing page",
+        link: "",
+        tags: ["Vite", "HTML", "CSS", "JavaScript", "Branding"],
+        className: ""
+    },
+    {
+        title: "Voyara — Viagens Sob Medida",
+        description: "Demo de página para turismo premium, reconstruída a partir de referências visuais com execução própria, copy em PT-BR e foco em consultoria de viagem. Inclui filtros, animações e narrativa comercial orientada à conversão.",
+        image: "/voyara-turismo.jpg",
+        hint: "voyara travel agency custom trips landing page",
+        link: "",
+        tags: ["HTML5", "CSS3", "JavaScript", "UX/UI", "Turismo"],
+        className: ""
+    },
+    {
+        title: "Projeto Corretagem — Landing de Investimentos",
+        description: "Modelo de landing page para venda de empreendimentos em Itacaré, com proposta estratégica, slider visual, fichas de projeto e estrutura pensada para captação de leads imobiliários qualificados.",
+        image: "/projeto-corretagem.jpg",
+        hint: "real estate investment landing page itacare",
+        link: "",
+        tags: ["HTML5", "CSS3", "JavaScript", "Imobiliário", "Conversão"],
+        className: ""
+    },
+    {
         title: "Ciclismo Santa Helena — Portal & App PWA",
         description: "Template de site para loja de ciclismo e hub esportivo PWA. Inclui mapeador de rotas GPX (Leaflet.js), integração com leaderboard KOM/QOM do Strava, calendário de eventos com inscrições via WhatsApp e suporte offline completo via Service Worker.",
         image: "/ciclismo-stahelena.jpg",
