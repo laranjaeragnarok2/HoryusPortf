@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Send, CheckCircle, ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyznwnqk'; // atualizar com endpoint real do Formspree
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xojyqvej';
 
 export default function IntakeSection() {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
