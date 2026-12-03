@@ -1,10 +1,12 @@
 import Link from 'next/link';
-import { Github, Linkedin, Instagram, Mail, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Instagram, Mail, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { whatsappLink } from '@/lib/whatsapp';
 
 export default function FooterSection() {
     const currentYear = new Date().getFullYear();
 
     const socials = [
+        { href: whatsappLink(), icon: MessageCircle, label: "WhatsApp" },
         { href: "https://www.instagram.com/horyu.multimedia/", icon: Instagram, label: "Instagram" },
         { href: "https://github.com/laranjaeragnarok2", icon: Github, label: "GitHub" },
         { href: "https://www.linkedin.com/in/arthur-horyu-128933363/", icon: Linkedin, label: "LinkedIn" },

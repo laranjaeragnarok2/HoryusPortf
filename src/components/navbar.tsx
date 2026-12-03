@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -61,6 +62,15 @@ export function Navbar() {
                             {link.name}
                         </Link>
                     ))}
+                    <Link
+                        href={whatsappLink()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Falar no WhatsApp"
+                        className="ml-2 h-9 w-9 rounded-full border border-border/60 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all"
+                    >
+                        <MessageCircle size={16} />
+                    </Link>
                     <Button asChild size="sm" className="ml-3 rounded-full px-5">
                         <Link href="#diagnostico" onClick={(e) => scrollToSection(e, "#diagnostico")}>Diagnóstico</Link>
                     </Button>
@@ -87,9 +97,15 @@ export function Navbar() {
                             {link.name}
                         </Link>
                     ))}
-                    <div className="pt-2 px-3">
+                    <div className="pt-2 px-3 space-y-2">
                         <Button asChild size="sm" className="w-full rounded-full">
                             <Link href="#diagnostico" onClick={(e) => scrollToSection(e, "#diagnostico")}>Iniciar Diagnóstico</Link>
+                        </Button>
+                        <Button asChild size="sm" variant="outline" className="w-full rounded-full">
+                            <Link href={whatsappLink()} target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>
+                                <MessageCircle className="mr-2 h-4 w-4" />
+                                Chamar no WhatsApp
+                            </Link>
                         </Button>
                     </div>
                 </div>

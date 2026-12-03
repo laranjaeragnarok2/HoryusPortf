@@ -3,9 +3,10 @@ import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Film, Code, Github, X } from "lucide-react";
+import { ArrowUpRight, Film, Code, Github, X, MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { whatsappLink } from "@/lib/whatsapp";
 import React, { useState, useEffect, useRef } from 'react';
 import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -357,6 +358,16 @@ export default function PortfolioSection({ techProjects }: PortfolioSectionProps
                                 <Link href="https://github.com/laranjaeragnarok2" target="_blank" rel="noopener noreferrer">
                                     <Github className="mr-2 h-4 w-4" />
                                     GitHub
+                                </Link>
+                            </Button>
+                            <Button asChild size="lg" variant={hasMore ? "default" : "outline"}>
+                                <Link
+                                    href={whatsappLink('Olá, Arthur! Vi seus projetos no portfólio e quero conversar sobre algo parecido para o meu negócio.')}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    <MessageCircle className="mr-2 h-4 w-4" />
+                                    Chamar no WhatsApp
                                 </Link>
                             </Button>
                         </div>

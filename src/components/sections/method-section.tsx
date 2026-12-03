@@ -1,5 +1,8 @@
-import { Sprout, Layers, TrendingUp } from 'lucide-react';
+import { Sprout, Layers, TrendingUp, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
 import { Reveal, Stagger, StaggerItem } from '@/components/reveal';
+import { Button } from '@/components/ui/button';
+import { whatsappLink } from '@/lib/whatsapp';
 
 const steps = [
   {
@@ -58,6 +61,21 @@ export default function MethodSection() {
             </StaggerItem>
           ))}
         </Stagger>
+
+        <Reveal delay={150}>
+          <div className="mt-12 text-center">
+            <Button asChild size="lg" className="rounded-full px-8">
+              <Link
+                href={whatsappLink('Olá, Arthur! Quero entender como seria o diagnóstico do meu projeto.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="mr-2 h-4 w-4" />
+                Começar pelo diagnóstico no WhatsApp
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

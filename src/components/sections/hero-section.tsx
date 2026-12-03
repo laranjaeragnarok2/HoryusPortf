@@ -1,7 +1,8 @@
 "use client";
 import { Button } from '@/components/ui/button';
-import { Github, Linkedin, Mail, ArrowDown } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowDown, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
+import { whatsappLink } from '@/lib/whatsapp';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 
@@ -61,6 +62,7 @@ export default function HeroSection() {
                     </div>
 
                     <div className="mt-12 flex items-center gap-5 text-muted-foreground">
+                        <Link href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:text-primary transition-colors"><MessageCircle size={18} /></Link>
                         <Link href="https://github.com/laranjaeragnarok2" target="_blank" aria-label="GitHub" className="hover:text-primary transition-colors"><Github size={18} /></Link>
                         <Link href="https://www.linkedin.com/in/arthur-horyu-128933363/" target="_blank" aria-label="LinkedIn" className="hover:text-primary transition-colors"><Linkedin size={18} /></Link>
                         <Link href="mailto:1horyuarthur@gmail.com" aria-label="Email" className="hover:text-primary transition-colors"><Mail size={18} /></Link>

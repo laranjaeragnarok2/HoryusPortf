@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Send, CheckCircle, ArrowRight } from 'lucide-react';
+import { Send, CheckCircle, ArrowRight, MessageCircle } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
+import { whatsappLink } from '@/lib/whatsapp';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xojyqvej';
 
@@ -110,6 +111,15 @@ export default function IntakeSection() {
                                     </Button>
                                     <a href="mailto:1horyuarthur@gmail.com" className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors px-2 py-2">
                                         ou mandar e-mail direto <ArrowRight className="h-4 w-4" />
+                                    </a>
+                                    <a
+                                        href={whatsappLink('Olá, Arthur! Vi seu portfólio e quero conversar sobre um projeto.')}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center justify-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors px-2 py-2"
+                                    >
+                                        <MessageCircle className="h-4 w-4" />
+                                        Prefere WhatsApp? Chama aqui
                                     </a>
                                 </div>
                             </form>
